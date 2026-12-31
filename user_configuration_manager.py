@@ -67,3 +67,19 @@ print()
 print("Test Setting after delete")
 print(delete_setting(test_settings, 'THEME')) # using capitalized THEME to see if the lower() method worked and if it gets deleted
 print(test_settings) # printing the original dictionary to see if the delete worked
+
+def view_settings(a_dicationary):
+    # initializing a variable to keep the header required by the program
+    result = "Current User Settings:\n"
+    # using not is the cleanest way to check if a dictioanry is empty in python. 
+    # another is using the len(a_dictionary) == 0
+    if not a_dicationary:
+        return 'No settings available.'
+    else:
+        # using a for loop to get the key, value from dictionary and concatenating that to the variable result
+        for key, val in a_dicationary.items():
+            result += key.title() + ": " + val + "\n"
+    return result # finally returning the final value of result
+
+second_dictionary = {}
+print(view_settings(test_settings))

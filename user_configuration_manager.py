@@ -44,5 +44,26 @@ print(update_setting(test_settings, ('theme','dark'))) # providing a tuple where
 
 print("Test settings after updates")
 print(test_settings) # printing the dictionary to check if the value got updated
+print()
 
+# Creating a function to delete an existing key in the original dictionary
+def delete_setting(a_dictionary, key):
+    # converting the key to lowercase so that there are no errors
+    key = key.lower()
+    print(key)
 
+    # checking to see if the key doesn't exist
+    if key not in a_dictionary.keys():
+        return f"Setting not found!"
+
+    # if the key exists we delete that key from the original dictionary
+    else:
+        a_dictionary.pop(key)
+        return f"Setting '{key}' deleted successfully!"
+
+print("Test settings before delete")
+print(test_settings)
+print()
+print("Test Setting after delete")
+print(delete_setting(test_settings, 'THEME')) # using capitalized THEME to see if the lower() method worked and if it gets deleted
+print(test_settings) # printing the original dictionary to see if the delete worked

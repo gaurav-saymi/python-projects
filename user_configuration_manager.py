@@ -14,11 +14,11 @@ def add_setting(a_dictionary, a_tuple):
         a_dictionary[key] = val
         return f"Setting '{key}' added with value '{val}' successfully!"
 
-some_dictionary = {'Name':'John', 'address':'121 Fort Lane', 'theme':'light'}
+test_settings = {'Name':'John', 'address':'121 Fort Lane', 'theme':'light'}
 
-print(add_setting(some_dictionary, ('theme', 'dark'))) # theme already exists so it will say key already exists
-print(add_setting(some_dictionary, ('notification', 'enabled'))) # this tuple doesn't exist so it will be added
-print(some_dictionary) # checking to see if the notificatoin got added
+print(add_setting(test_settings, ('theme', 'dark'))) # theme already exists so it will say key already exists
+print(add_setting(test_settings, ('notification', 'enabled'))) # this tuple doesn't exist so it will be added
+print(test_settings) # checking to see if the notificatoin got added
 
 
 

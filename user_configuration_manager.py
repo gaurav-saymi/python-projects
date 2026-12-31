@@ -1,4 +1,6 @@
 def add_setting(a_dictionary, a_tuple):
+    # unpacking the data of tuple so we can use lower() method on it. 
+    # Tuple doesn't contain the lower() method that is why we are unpacking it
     key, val = a_tuple
     key = key.lower()
     val = val.lower()
@@ -20,6 +22,27 @@ print(add_setting(test_settings, ('theme', 'dark'))) # theme already exists so i
 print(add_setting(test_settings, ('notification', 'enabled'))) # this tuple doesn't exist so it will be added
 print(test_settings) # checking to see if the notificatoin got added
 
+# Creating a function to update an existing data set in the original dictionary
+# this one follows the same idea as the first function add_setting
+def update_setting(a_dictionary, a_tuple):
+    # Unpacking values of tuple to run the lower() method
+    key, val = a_tuple
+    key = key.lower()
+    val = val.lower()
+    print(key, val)
 
+    #checking to see if the key doesn't exist 
+    if key not in a_dictionary.keys():
+        return f"Setting '{key}' does not exist! Cannot update a non-existing setting."
+
+    # if key exists update the data set with new value
+    else:
+        a_dictionary[key] = val
+        return f"Setting '{key}' updated to '{val}' successfully!"
+
+print(update_setting(test_settings, ('theme','dark'))) # providing a tuple where theme has new value
+
+print("Test settings after updates")
+print(test_settings) # printing the dictionary to check if the value got updated
 
 

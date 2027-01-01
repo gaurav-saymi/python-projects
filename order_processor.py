@@ -77,27 +77,38 @@ def verify_availability(order, inventory):
     #         print(f'Printing the product id: {order[item][0]['product_id']}')  
 
     # making the above loop into a list comprehension to get the product id
-    product_id = [order[item][0]['product_id'] for item in order.keys() if item == 'products']
-    print(product_id)
-    product_ordered = [order[item][0]['quantity'] for item in order.keys() if item == 'products']
-    print(product_ordered)   
+    # product_id = [order[item][0]['product_id'] for item in order.keys() if item == 'products']
+    # print(product_id)
+    # product_ordered = [order[item][0]['quantity'] for item in order.keys() if item == 'products']
+    # print(product_ordered)   
 
-    for item in product_id:
-        if item not in inventory.keys():
-            raise ValueError(f'Product ID {item} is not in the inventory.')
-
-    # creating a loop to get the quantity of item in inventory
     # for item in product_id:
-    #     if item in inventory.keys():
-    #         print(inventory[item])
-    #         print(inventory[item]['quantity'])
+    #     if item not in inventory.keys():
+    #         raise ValueError(f'Product ID {item} is not in the inventory.')
 
-    # turning the above loop into a list comprehension to return the quantity of the item in order
-    available_quantity = [inventory[item]['quantity'] for item in product_id if item in inventory.keys()]
-    print(available_quantity)
+    # # creating a loop to get the quantity of item in inventory
+    # # for item in product_id:
+    # #     if item in inventory.keys():
+    # #         print(inventory[item])
+    # #         print(inventory[item]['quantity'])
 
-    if product_ordered > available_quantity:
-        raise ValueError(f'Insufficient stock for product ID {item}: requested {product_ordered}, available {available_quantity}.')
+    # # turning the above loop into a list comprehension to return the quantity of the item in order
+    # available_quantity = [inventory[item]['quantity'] for item in product_id if item in inventory.keys()]
+    # print(available_quantity)
+
+    # if product_ordered > available_quantity:
+    #     raise ValueError(f'Insufficient stock for product ID {item}: requested {product_ordered}, available {available_quantity}.')
+
+    # looping through the products inside order dictionary
+    for item in order['products']:
+        print(item)
+        if item['product_id'] not in inventory: # checking if the product id exists in the inventory dictionary
+            raise ValueError(f"Product ID {item['product_id']} is not in the inventory.")
+
+        # checking if the quantity ordered is greater than what we have
+        # we can also assign the item['product_id'] to a variable if needed to make it easier to understand.
+        if item['quantity'] > inventory[item['product_id']]['quantity']: 
+            raise ValueError (f"Insufficient stock for product ID {item['product_id']}: requested {item['quantity']}, available {inventory[item['product_id']]['quantity']}.")
    
         
 
@@ -111,4 +122,4 @@ order1 = {
     'status':'queued',
 }
 
-print(verify_availability(order1, inventory))
+verify_availability(order1, inventory)

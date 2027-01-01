@@ -123,3 +123,12 @@ order1 = {
 }
 
 verify_availability(order1, inventory)
+
+# creating a function to check if the discount code is valid, exists in discount code dictionary or if it is None
+def get_discount_rate(order, discount_code):
+    if order['discount_code'] is None:
+        return 0.0
+    if order['discount_code'] not in discount_code.keys():
+        raise ValueError(f"Invalid discount code: {order['discount_code']}.")
+    else:
+        return discount_code[order['discount_code']]
